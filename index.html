@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Pizzaria</title>
+  </head>
+  <body>
+    <div class="cart-overlay" onclick="fecharCarrinho()"></div>
+
+    <div class="cart">
+      <h2>🛒 Seu Carrinho</h2>
+
+      <div class="cart-items"></div>
+
+      <div class="cart-footer">
+        <h3>Total: R$ <span id="total">0.00</span></h3>
+        <button class="checkout">Finalizar Pedido</button>
+      </div>
+    </div>
+    <header>
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+      <h1>Pizzaria🍕</h1>
+
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <div class="carrinho">
+        <a href="#" onclick="abrirCarrinho()">Carrinho 🛒</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- <section class="banner">
+        <div class="slide">
+          <img
+            src="https://www.sabornamesa.com.br/media/k2/items/cache/2c3125eb8597b442fad87e2c031423e6_XL.jpg"
+            alt="Pizza Margherita"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLjuZFWQHKxqAAXHNXxQrLoV6VqiWUuv8NVg&s"
+            alt="Pizza Portuguesa"
+          />
+        </div>
+        <div class="slide">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMPTmihIN-NClc41_oJmUCH2vtb94Phz_MjA&s"
+            alt="Pizza Bacon"
+          />
+        </div>
+      </section> -->
+      <section class="cardapio" id="cardapio">
+        <h2 class="titulo-secao">Cardápio</h2>
+
+        <div class="cardapio-item">
+          <img
+            src="https://www.sabornamesa.com.br/media/k2/items/cache/2c3125eb8597b442fad87e2c031423e6_XL.jpg"
+            alt="Pizza Margherita"
+          />
+          <h3>Pizza Margherita</h3>
+          <p>Molho de tomate, mussarela, manjericão e azeite.</p>
+          <p>Preço: R$ 30,00</p>
+          <button onclick="addCarrinho('Pizza Margherita', 30)">
+            Adicionar
+          </button>
+        </div>
+        <div class="cardapio-item">
+          <img
+            src="https://www.simplyrecipes.com/thmb/I4razizFmeF8ua2jwuD0Pq4XpP8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/__opt__aboutcom__coeus__resources__content_migration__simply_recipes__uploads__2019__09__easy-pepperoni-pizza-lead-4-82c60893fcad4ade906a8a9f59b8da9d.jpg"
+            alt="Pizza Pepperoni"
+          />
+          <h3>Pizza Pepperoni</h3>
+          <p>Molho de tomate, mussarela e pepperoni.</p>
+          <p>Preço: R$ 35,00</p>
+          <button onclick="addCarrinho('Pizza Pepperoni', 35)">
+            Adicionar
+          </button>
+        </div>
+        <div class="cardapio-item">
+          <img
+            src="https://www.estadao.com.br/resizer/B7TodJ0yieYb-DsvEBqTMNbl_g8=/arc-anglerfish-arc2-prod-estadao/public/M7A4CITAZZAQLO3TXJX6B6NJ4U.JPG"
+            alt="Pizza Calabresa"
+          />
+          <h3>Pizza Calabresa</h3>
+          <p>Molho de tomate, mussarela e calabresa.</p>
+          <p>Preço: R$ 32,00</p>
+          <button onclick="addCarrinho('Pizza Calabresa', 32)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="cardapio-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQitAQZCTh-nXcMqHE6g6njC5f-x5966gXzSQ&s"
+            alt="Pizza Portuguesa"
+          />
+          <h3>Pizza Portuguesa</h3>
+          <p>Molho de tomate, mussarela, presunto, ovo, cebola e azeitonas.</p>
+          <p>Preço: R$ 38,00</p>
+          <button onclick="addCarrinho('Pizza Portuguesa', 38)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="cardapio-item">
+          <img
+            src="https://pizza.modelos.sitedeempresas.com.br/wp-content/uploads/2023/06/pizza-foto-6.jpg"
+            alt="Pizza Quatro Queijos"
+          />
+          <h3>Pizza Quatro Queijos</h3>
+          <p>Molho de tomate, mussarela, provolone, parmesao e provolone.</p>
+          <p>Preço: R$ 40,00</p>
+          <button onclick="addCarrinho('Pizza Quatro Queijos', 40)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="cardapio-item">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMPTmihIN-NClc41_oJmUCH2vtb94Phz_MjA&s"
+            alt="Pizza Bacon"
+          />
+          <h3>Pizza Bacon</h3>
+          <p>Molho de tomate, mussarela e bacon.</p>
+          <p>Preço: R$ 37,00</p>
+          <button onclick="addCarrinho('Pizza Bacon', 37)">Adicionar</button>
+        </div>
+      </section>
+
+      <section id="contato">
+        <img
+          src="https://invexo.com.br/blog/wp-content/uploads/2022/10/pedaco-cortado-pizzaria-copacabana-rio-de-janeiro.jpg"
+          alt="Imagem de Contato"
+        />
+        <h2>Contato</h2>
+       <form id="form-contato">
+          <label for="nome">Nome:</label>
+          <input type="text" id="nome" name="nome" required />
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+          <label for="mensagem">Mensagem:</label>
+          <textarea id="mensagem" name="mensagem" required></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2023 Pizzaria. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+      function toggleMenu() {
+        document.querySelector(".menu").classList.toggle("active");
+      }
+
+      let index = 0;
+      const slides = document.querySelectorAll(".slide");
+
+      function showSlide() {
+        slides.forEach((slide) => slide.classList.remove("active"));
+        slides[index].classList.add("active");
+        index = (index + 1) % slides.length;
+      }
+
+      setInterval(showSlide, 3000);
+      showSlide();
+
+      function addCarrinho(nome, preco) {
+        carrinho.push({ nome, preco });
+
+        alert(nome + " adicionado ao carrinho!");
+        atualizarCarrinho();
+      }
+
+      function atualizarCarrinho() {
+        console.log("Carrinho:", carrinho);
+      }
+
+      let carrinho = [];
+
+      /* ABRIR / FECHAR */
+      function abrirCarrinho() {
+        document.querySelector(".cart").classList.add("active");
+        document.querySelector(".cart-overlay").classList.add("active");
+      }
+
+      function fecharCarrinho() {
+        document.querySelector(".cart").classList.remove("active");
+        document.querySelector(".cart-overlay").classList.remove("active");
+      }
+
+      /* ADICIONAR */
+      function addCarrinho(nome, preco) {
+        const item = carrinho.find((p) => p.nome === nome);
+
+        if (item) {
+          item.qtd++;
+        } else {
+          carrinho.push({ nome, preco, qtd: 1 });
+        }
+
+        atualizarCarrinho();
+        abrirCarrinho();
+      }
+
+      /* REMOVER */
+      function removerItem(nome) {
+        carrinho = carrinho.filter((p) => p.nome !== nome);
+        atualizarCarrinho();
+      }
+
+      /* QUANTIDADE */
+      function alterarQtd(nome, delta) {
+        const item = carrinho.find((p) => p.nome === nome);
+
+        if (!item) return;
+
+        item.qtd += delta;
+
+        if (item.qtd <= 0) {
+          removerItem(nome);
+        }
+
+        atualizarCarrinho();
+      }
+
+      /* ATUALIZAR UI */
+      function atualizarCarrinho() {
+        const container = document.querySelector(".cart-items");
+        const totalEl = document.getElementById("total");
+
+        container.innerHTML = "";
+
+        let total = 0;
+
+        carrinho.forEach((item) => {
+          total += item.preco * item.qtd;
+
+          container.innerHTML += `
+      <div class="cart-item">
+        <h4>${item.nome}</h4>
+        <p>R$ ${item.preco.toFixed(2)}</p>
+        <div>
+          <button onclick="alterarQtd('${item.nome}', -1)">-</button>
+          ${item.qtd}
+          <button onclick="alterarQtd('${item.nome}', 1)">+</button>
+        </div>
+        <button onclick="removerItem('${item.nome}')">Remover</button>
+      </div>
+    `;
+        });
+
+        totalEl.innerText = total.toFixed(2);
+      }
+
+      document
+        .querySelector(".checkout")
+        .addEventListener("click", function () {
+          if (carrinho.length === 0) {
+            alert("Seu carrinho está vazio!");
+            return;
+          }
+
+          // PEGAR DADOS DO FORM
+          const nome = document.getElementById("nome").value;
+          const email = document.getElementById("email").value;
+          const mensagem = document.getElementById("mensagem").value;
+
+          if (!nome || !email) {
+            alert("Preencha nome e email!");
+            return;
+          }
+
+          // MONTAR PEDIDO
+          let texto = `🍕 *NOVO PEDIDO - PIZZARIA* \n\n`;
+          texto += `👤 Nome: ${nome}\n`;
+          texto += `📧 Email: ${email}\n\n`;
+
+          texto += `🛒 *Itens do Pedido:* \n`;
+
+          let total = 0;
+
+          carrinho.forEach((item) => {
+            texto += `- ${item.nome} x${item.qtd} (R$ ${item.preco})\n`;
+            total += item.preco * item.qtd;
+          });
+
+          texto += `\n💰 Total: R$ ${total.toFixed(2)}\n`;
+
+          if (mensagem) {
+            texto += `\n📝 Observação: ${mensagem}`;
+          }
+
+          // SEU NÚMERO AQUI (com DDD + país)
+          const numero = "5599999999999"; // ← TROQUE PELO SEU
+
+          const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+
+          window.open(url, "_blank");
+        });
+    </script>
+  </body>
+</html>
